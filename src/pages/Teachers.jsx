@@ -135,7 +135,7 @@ export default function TeachersPage() {
         <FormGroup label={editing ? "New Password (optional)" : "Password"}><Input type="password" value={form.password} onChange={set('password')} placeholder="••••••••" /></FormGroup>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           <FormGroup label="Position"><Input value={form.position} onChange={set('position')} placeholder="FullStack Developer" /></FormGroup>
-          <FormGroup label="Experience (years)"><Input type="number" min="0" value={form.experience} onChange={set('experience')} placeholder="1" /></FormGroup>
+          <FormGroup label="Experience (years)"><Input type="number" min="0" value={form.experience} onChange={set('experience')} placeholder="2" /></FormGroup>
         </div>
         <FormGroup label="Photo"><Input type="file" accept="image/*" onChange={e => setPhoto(e.target.files[0])} /></FormGroup>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 4 }}>

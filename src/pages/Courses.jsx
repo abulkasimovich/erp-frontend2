@@ -5,7 +5,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 const LEVELS = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED']
-const LEVEL_LABELS = { BEGINNER: 'Boshlang\'ich', INTERMEDIATE: "O'rta", ADVANCED: 'Yuqori' }
+const LEVEL_LABELS = { BEGINNER: 'Begginer', INTERMEDIATE: "Intermediate", ADVANCED: 'Advanced' }
 const LEVEL_COLORS = { BEGINNER: 'green', INTERMEDIATE: 'yellow', ADVANCED: 'red' }
 const STATUS_COLORS = { ACTIVE: 'green', INACTIVE: 'red', FREEZE: 'yellow' }
 const STATUS_LABELS = { ACTIVE: 'Active', INACTIVE: 'Inactive', FREEZE: 'Frozen' }
@@ -116,8 +116,8 @@ export default function CoursesPage() {
         <FormGroup label="Course name"><Input value={form.name} onChange={set('name')} placeholder="React.js" /></FormGroup>
         <FormGroup label="Description"><Textarea value={form.description} onChange={set('description')} placeholder="Brief description about the course..." /></FormGroup>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <FormGroup label="Duration (months)"><Input type="number" min="1" value={form.durationMonth} onChange={set('durationMonth')} placeholder="6" /></FormGroup>
-          <FormGroup label="Duration (hours)"><Input type="number" min="1" value={form.durationLesson} onChange={set('durationLesson')} placeholder="2" /></FormGroup>
+          <FormGroup label="Duration (months)"><Input type="number" min="1" value={form.durationMonth} onChange={set('durationMonth')} placeholder="8" /></FormGroup>
+          <FormGroup label="Duration (hours)"><Input type="number" min="1" value={form.durationLesson} onChange={set('durationLesson')} placeholder="4" /></FormGroup>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           <FormGroup label="Level">
@@ -125,7 +125,7 @@ export default function CoursesPage() {
               {LEVELS.map(l => <option key={l} value={l}>{LEVEL_LABELS[l]}</option>)}
             </Select>
           </FormGroup>
-          <FormGroup label="Price (sum)"><Input type="number" min="0" value={form.price} onChange={set('price')} placeholder="1200000" /></FormGroup>
+          <FormGroup label="Price (sum)"><Input type="number" min="0" value={form.price} onChange={set('price')} placeholder="2400000" /></FormGroup>
         </div>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 4 }}>
           <Button variant="secondary" onClick={() => setModal(false)}>Cancel</Button>

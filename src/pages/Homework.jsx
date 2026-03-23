@@ -149,7 +149,7 @@ export default function HomeworkPage() {
             rel="noreferrer"
             style={{ color: "var(--blue)", fontSize: 12 }}
           >
-            Yuklab olish
+            Download
           </a>
         ) : (
           "—"
@@ -246,7 +246,7 @@ export default function HomeworkPage() {
         </FormGroup>
         <FormGroup label="Lesson">
           <Select value={form.lessonId} onChange={set("lessonId")}>
-            <option value="">Tanlang</option>
+            <option value="">Select</option>
             {lessons.map((l) => (
               <option key={l.id} value={l.id}>
                 {l.title}
@@ -258,7 +258,7 @@ export default function HomeworkPage() {
           <Input
             value={form.title}
             onChange={set("title")}
-            placeholder="CSS layout "
+            placeholder="Introduction "
           />
         </FormGroup>
         {!editing && (

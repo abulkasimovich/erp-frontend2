@@ -46,12 +46,12 @@ function AppRoutes() {
         <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
         <Route path="/" element={<PrivateRoute><AppLayout /></PrivateRoute>}>
           <Route index element={<Dashboard />} />
+          <Route path="rooms" element={<RoomsPage />} />
+          <Route path="groups" element={<GroupsPage />} />
           <Route path="users" element={<UsersPage />} />
           <Route path="teachers" element={<TeachersPage />} />
           <Route path="students" element={<StudentsPage />} />
           <Route path="courses" element={<CoursesPage />} />
-          <Route path="rooms" element={<RoomsPage />} />
-          <Route path="groups" element={<GroupsPage />} />
           <Route path="lessons" element={<LessonsPage />} />
           <Route path="homework" element={<HomeworkPage />} />
           <Route path="attendance" element={<AttendancePage />} />

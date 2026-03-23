@@ -146,27 +146,26 @@ export default function AttendancePage() {
       <Modal open={modal} onClose={() => setModal(false)} title="Take Attendance" width={520}>
         {attendanceForm.length === 0 ? (
           <p style={{ color: "var(--text3)", fontSize: 13, padding: "12px 0" }}>
-            Guruhda o'quvchilar yo'q
+            There are no students in the group.
           </p>
         ) : (
           <>
-            {/* Sarlavha qatori */}
+            
             <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 1fr", gap: 8, paddingBottom: 8, borderBottom: "1px solid var(--border)", marginBottom: 4 }}>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text3)" }}>O'QUVCHI</span>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text3)", textAlign: "center" }}>HOLAT</span>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text3)" }}>IZOH</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text3)" }}>Student</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text3)", textAlign: "center" }}>Status</span>
             </div>
 
             {attendanceForm.map((a) => (
               <div key={a.studentId} style={{ display: "grid", gridTemplateColumns: "1fr 90px 1fr", gap: 8, alignItems: "center", padding: "9px 0", borderBottom: "1px solid var(--border)" }}>
 
-                {/* Ism */}
+               
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600 }}>{a.name}</div>
                   <div style={{ fontSize: 11, color: "var(--text3)" }}>ID: {a.studentId}</div>
                 </div>
 
-                {/* Holat toggle */}
+                
                 <button
                   type="button"
                   onClick={() => togglePresent(a.studentId)}
@@ -191,28 +190,6 @@ export default function AttendancePage() {
                   {a.isPresent ? <CheckCircle size={13} /> : <XCircle size={13} />}
                   {a.isPresent ? "He came" : "He didn't come"}
                 </button>
-
-                {/* Izoh input */}
-                <input
-                  type="text"
-                  placeholder="Write a note..."
-                  value={a.note}
-                  onChange={(e) => updateNote(a.studentId, e.target.value)}
-                  style={{
-                    border: "1.5px solid var(--border)",
-                    borderRadius: 6,
-                    padding: "6px 10px",
-                    fontSize: 12,
-                    fontFamily: "inherit",
-                    color: "var(--text)",
-                    background: "var(--surface)",
-                    outline: "none",
-                    width: "100%",
-                    transition: "border-color 0.15s",
-                  }}
-                  onFocus={e => e.target.style.borderColor = "var(--accent)"}
-                  onBlur={e => e.target.style.borderColor = "var(--border)"}
-                />
               </div>
             ))}
           </>

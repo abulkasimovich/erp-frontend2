@@ -34,7 +34,13 @@ export default function LoginPage() {
         <div className={styles.leftOverlay} />
         <div className={styles.leftContent}>
           <div className={styles.brand}>
-            <div className={styles.brandIcon}>C</div>
+            <div className={styles.logoIcon}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 8L12 13L22 8L12 3Z" fill="white" opacity="0.9" />
+                <path d="M2 16L12 21L22 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
+                <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
             <span className={styles.brandName}>CRM EDU</span>
           </div>
           <div className={styles.badge}>ZAMONAVIY<br />KASBLAR<br />MARKAZI</div>
@@ -86,7 +92,7 @@ export default function LoginPage() {
             {error && <div className={styles.error}>{error}</div>}
             <button type="submit" className={styles.btn} disabled={loading}>
               {loading && <span className={styles.spinner} />}
-              {loading ? 'Kirish...' : 'Kirish'}
+              {loading ? 'Enter...' : 'Enter'}
             </button>
           </form>
         </div>
